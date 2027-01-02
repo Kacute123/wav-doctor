@@ -17,7 +17,7 @@ def _format(report: Report) -> str:
         f"  duration {report.duration:.2f}s  {report.sample_rate} Hz  "
         f"{report.channels}ch  peak {report.peak_dbfs:.1f} dBFS  "
         f"RMS {report.rms_dbfs:.1f} dBFS",
-        f"  longest silence {report.longest_silence:.2f}s  "
+        f"  longest internal silence {report.longest_internal_silence:.2f}s  "
         f"silence {report.silence_ratio:.0%}  "
         f"clipping {report.clipping_ratio:.2%}  "
         f"leading {report.leading_silence:.2f}s  "
@@ -90,7 +90,7 @@ def main(argv: list[str] | None = None) -> int:
         return 2
     if any(r.verdict == "fail" for r in reports):
         return 1
-    if args.fail_on_warn and any(r.verdict == "warn" for r in reports):
+    if any(r.verdict == "warn" for r in reports):
         return 1
     return 0
 
