@@ -2,5 +2,5 @@
 
 from .core import Report, SilenceSpan, analyze, analyze_samples
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 __all__ = ["Report", "SilenceSpan", "analyze", "analyze_samples", "__version__"]
